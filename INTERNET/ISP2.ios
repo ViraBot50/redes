@@ -42,8 +42,20 @@ int S0/1/1
 ip address 209.165.200.222 255.255.255.224
 description Enlace a R-EXT-EDGE
 no shutdown 
+exit
+
 
 !Configuracion routeo estatico
 ip route 0.0.0.0 0.0.0.0 209.165.201.33
 ip route 209.165.202.128 255.255.255.252 209.165.200.193
 
+!SYSLOG
+loggin trap debugging 
+service timestamps log datetime msec 
+logging 172.30.38.196
+!NTP
+ntp server 172.30.38.195
+ 
+end
+!Guardar configuracion
+copy running-config startup-config

@@ -72,5 +72,17 @@ exit
 ip nat pool CAMPUS-POOL-1-2 209.165.202.133 209.165.202.133 netmask 255.255.255.252
 ip nat inside source list RED-CAMPUS-1-2 pool CAMPUS-POOL-1-2 overload
 
+!SYSLOG
+loggin trap debugging 
+service timestamps log datetime msec 
+logging 172.30.38.196
+!NTP
+ntp server 172.30.38.195
+ 
+
+end
+!Guardar configuracion
+copy running-config startup-config
+
 
 

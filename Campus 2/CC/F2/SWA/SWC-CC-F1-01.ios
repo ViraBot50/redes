@@ -164,4 +164,14 @@ router ospf 5
 router-id 2.2.2.2
 auto-cost reference-bandwidth 1000
 network 172.30.0.0 0.0.255.255 area 0
-end
+exit
+
+!SYSLOG
+loggin trap debugging 
+service timestamps log datetime msec 
+logging 172.30.38.196
+!NTP
+ntp server 172.30.38.195
+
+!Guardar configuracion
+copy running-config startup-config
